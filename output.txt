@@ -1,0 +1,8 @@
+Input:  kuthe chala ashes tu?
+Output: {
+  "devanagari": "\u0928\u094d\u0932 \u092e\u0930\u0947\u092f\u093e?",
+  "english": "What are you doing today?"
+}
+
+
+
