@@ -1,7 +1,7 @@
-input,rule_based,llm_based,hybrid,expected
-namaste kasa aahes,नमस्ते कस आहेस्,नमस्ते कसा आहेस,नमस्ते कशा आहेस,
-mala aamba paije,मल आम्ब पैजे,मला आमबा पाजे,मला आंबा पाजे,
-Majahe avadata fruit is aamba,ंअजहे अवदत फ़्रुइत् इस् आम्ब,माझ्या आवडत्या फ्रुटची नाव आंबा,माझ्या आवडत्या फ्रूट मधे आंबा,
-mala pahije,मल पहिजे,मला पाहिजे,मल पाहिजे,
-kuthe chala ahes tu,कुथे चल अहेस् तु,कुठे चाले आहेस तू,कुठे चाल आता तू,
-mi school la jato,मि स्चूल् ल जतो,मी शाळेला जातो,मी शाळेला जातो,
+input,rule_based,llm_based,hybrid
+namaste kasa aahes,नमस्ते कस आहेस्,नमस्ते कसा आहेस,नमस्ते कसा आहेस
+maala book paije,माल बूक् पैजे,माळा बुक पाजे,माळा बुक पाजे
+Majha avadata fruit aamba ahe,ंअझ अवदत फ़्रुइत् आम्ब अहे,माझा आवडता फ्रूट आम्बा आहे,माझा आवडता फ्रूट आम्बा आहे
+mala pahije,मल पहिजे,माळा पाहिजे,मला पाहिजे
+kuthe chala ahes tu,कुथे चल अहेस् तु,कुठे चालत आहेस तू,कुठे चाल आता तू
+mi school la jato,मि स्चूल् ल जतो,मी शाळेला जातो,मी शाळेला जातो

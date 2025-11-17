@@ -43,10 +43,10 @@ def main():
         "namaste kasa aahes",
         
         # Spelling variations
-        "mala aamba paije",  # Missing 'h' - LLM should fix
+        "maala book paije",  # Missing 'h' - LLM should fix
         
         # Code-mixing
-        "Majahe avadata fruit is aamba",  # Should keep 'fruit is' in English
+        "Majha avadata fruit aamba ahe",  # Should keep 'fruit is' in English
         
         # Ambiguous
         "mala pahije",  # मला vs माला - needs context
@@ -55,7 +55,7 @@ def main():
         "kuthe chala ahes tu",
         
         # Loanwords
-        "mi school la jato",  # 'school' handling
+        "mi school la jato", 
     ]
     
     print("MARATHI TRANSLITERATION SYSTEM COMPARISON")

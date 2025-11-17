@@ -23,6 +23,7 @@ def evaluate_all_systems(test_cases, expected_outputs=None):
         rule_output = rule_based_transliterate(test)
         llm_output = llm_transliterate(test)
         hybrid_output = hybrid_transliterate(test)
+        # hybrid_output = ""
         
         print(f"Rule-Based:  {rule_output}")
         print(f"Pure LLM:    {llm_output}")
@@ -35,9 +36,9 @@ def evaluate_all_systems(test_cases, expected_outputs=None):
             'hybrid': hybrid_output
         }
         
-        if expected_outputs and i < len(expected_outputs):
-            result['expected'] = expected_outputs[i]
-            print(f"Expected:    {expected_outputs[i]}")
+        # if expected_outputs and i < len(expected_outputs):
+        #     result['expected'] = expected_outputs[i]
+        #     print(f"Expected:    {expected_outputs[i]}")
         
         results.append(result)
     
@@ -48,7 +49,7 @@ def save_results(results, filename='evaluation_results.csv'):
     Save results to CSV for analysis
     """
     with open(filename, 'w', encoding='utf-8', newline='') as f:
-        fieldnames = ['input', 'rule_based', 'llm_based', 'hybrid', 'expected']
+        fieldnames = ['input', 'rule_based', 'llm_based', 'hybrid']
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(results)

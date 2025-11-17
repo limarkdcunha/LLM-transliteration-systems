@@ -97,29 +97,58 @@ def hybrid_transliterate(romanized_text):
         print("Output not corrupted thus building upon rule based")
         try:
             response = ollama.chat(
-                model='llama3.1:8b',
-                messages=[{
-                    'role': 'system',
-                    'content': '''You are a Marathi text correction expert. You receive Devanagari text from a rule-based system that may have errors.
+            model='llama3.1:8b',
+            messages=[{
+                'role': 'system',
+                'content': '''You are a Marathi text correction specialist. You receive Devanagari text from a rule-based transliteration system that may contain errors.
 
-    Correct spelling mistakes, fix missing vowel marks, resolve ambiguous words using context.
+        Your task: Fix ONLY the following types of errors:
+        1. Spelling mistakes and incorrect vowel marks (matras)
+        2. Missing or wrong anusvaras (ं), visargas (ः)
+        3. Incorrect conjunct consonants
 
-    Output ONLY the corrected Devanagari sentence. Do not use JSON format. Just the corrected text.'''
-                }, {
-                    'role': 'user',
-                    'content': '''Original romanized: aamba ha majha favorite fruit ahe
-    Rule-based output: आम्ब ह मझ फवोरिते फ्रुइत् आहे'''
-                }, {
-                    'role': 'assistant',
-                    'content': 'आंबा हा माझा फेव्हरेट फ्रूट आहे'
-                }, {
-                    'role': 'user',
-                    'content': f'''Original romanized: {romanized_text}
-    Rule-based output: {rule_output}'''
-                }],
-                options={'temperature': 0.1, 'num_predict': 150}
-            )
-            
+        CRITICAL CONSTRAINTS:
+        - Do NOT change the meaning of the sentence
+        - Do NOT add or remove words
+        - Do NOT change verb tenses or forms
+        - Do NOT rewrite the sentence structure
+        - Keep the same word order
+    
+        Output format: Plain Devanagari text only, no JSON, no explanations.'''
+            }, {
+                'role': 'user',
+                'content': '''Original romanized: saglyanna aaple kam sampavayache aahe
+        Rule-based output: सगल्यन्न आपले कम सम्पवयचे आहे'''
+            }, {
+                'role': 'assistant',
+                'content': 'सगल्यांना आपले काम संपवायचे आहे'
+            }, {
+                'role': 'user',
+                'content': '''Original romanized: tya mulane khup chhan natya kele
+        Rule-based output: त्य मुलने खुप छन नत्य केले'''
+            }, {
+                'role': 'assistant',
+                'content': 'त्या मुलाने खूप छान नाट्य केले'
+            }, {
+                'role': 'user',
+                'content': '''Original romanized: aaj majhe wadiv din aahe
+        Rule-based output: आज मझे वढिव दिन आहे'''
+            }, {
+                'role': 'assistant',
+                'content': 'आज माझे वाढदिवस आहे'
+            }, {
+                'role': 'user',
+                'content': f'''Original romanized: {romanized_text}
+        Rule-based output: {rule_output}'''
+            }],
+            options={
+                'temperature': 0.05,  # Maximum determinism
+                'seed': 42,
+                'top_k': 1,
+                'num_predict': 150
+            }
+        )
+
             # Extract corrected text
             corrected = response['message']['content'].strip()
             
