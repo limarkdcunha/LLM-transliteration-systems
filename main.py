@@ -1,38 +1,3 @@
-# import sys
-# import io
-
-# # Force UTF-8 encoding for output
-# sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-
-# import subprocess
-# import json
-
-
-# def transliterate_marathi(romanized_text):
-    # """
-    # Pure LLM approach: Romanized Marathi -> Devanagari + English translation
-    # """
-    
-    # prompt = f"""You are a Marathi transliteration expert. Convert the following romanized Marathi text to Devanagari script and provide an English translation.
-
-    # Romanized Marathi input: {romanized_text}
-
-    # Respond in JSON format only:
-    # {{
-    #     "devanagari": "the text in Devanagari script",
-    #     "english": "English translation"
-    # }}"""
-    
-    # # Call Ollama - FIXED: Changed from llama3.2:7b to llama3.2:3b
-    # result = subprocess.run(
-    #     ['ollama', 'run', 'llama3.2:3b', prompt],  # Changed this line
-    #     capture_output=True,
-    #     text=True
-    # )
-    
-    # return result.stdout
-
-
 from evaluate import evaluate_all_systems, save_results
 
 

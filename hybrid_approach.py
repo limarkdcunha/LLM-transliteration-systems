@@ -1,5 +1,6 @@
 import json
 import ollama
+from choose import choose_best_transliteration, merge_transliterations_word_level
 from llm_based import llm_transliterate
 from rule_based import rule_based_transliterate
 
@@ -80,88 +81,95 @@ def is_corrupted(devanagari_text, romanized_input):
     print(f"  [Quality check: Output appears valid]")
     return False
 
+# def hybrid_transliterate(romanized_text):
+#     """
+#     Hybrid: Rule-based baseline → LLM correction
+#     Returns a single corrected Devanagari sentence (NOT JSON)
+#     """
+#     # Step 1: Rule-based transliteration (fast baseline)
+#     rule_output = rule_based_transliterate(romanized_text)
+    
+#     # Step 2: LLM corrects the rule-based output
+#     if is_corrupted(rule_output,romanized_text):
+#         print(f"  [Routing: Rule-based output corrupted, using pure LLM]")
+#         # Fall back to pure LLM when rule-based fails badly
+#         return llm_transliterate(romanized_text)
+#     else:
+#         print("Output not corrupted thus building upon rule based")
+#         try:
+#             response = ollama.chat(
+#             model='llama3.1:8b',
+#             messages=[{
+#                 'role': 'system',
+#                 'content': '''You are a Marathi text correction specialist. You receive Devanagari text from a rule-based transliteration system that may contain errors.
+
+#         Your task: Fix ONLY the following types of errors:
+#         1. Spelling mistakes and incorrect vowel marks (matras)
+#         2. Missing or wrong anusvaras (ं), visargas (ः)
+#         3. Incorrect conjunct consonants
+
+#         CRITICAL CONSTRAINTS:
+#         - Do NOT change the meaning of the sentence
+#         - Do NOT add or remove words
+#         - Do NOT change verb tenses or forms
+#         - Do NOT rewrite the sentence structure
+#         - Keep the same word order
+    
+#         Output format: Plain Devanagari text only, no JSON, no explanations.'''
+#             }, {
+#                 'role': 'user',
+#                 'content': '''Original romanized: saglyanna aaple kam sampavayache aahe
+#         Rule-based output: सगल्यन्न आपले कम सम्पवयचे आहे'''
+#             }, {
+#                 'role': 'assistant',
+#                 'content': 'सगल्यांना आपले काम संपवायचे आहे'
+#             }, {
+#                 'role': 'user',
+#                 'content': '''Original romanized: tya mulane khup chhan natya kele
+#         Rule-based output: त्य मुलने खुप छन नत्य केले'''
+#             }, {
+#                 'role': 'assistant',
+#                 'content': 'त्या मुलाने खूप छान नाट्य केले'
+#             }, {
+#                 'role': 'user',
+#                 'content': '''Original romanized: aaj majhe wadiv din aahe
+#         Rule-based output: आज मझे वढिव दिन आहे'''
+#             }, {
+#                 'role': 'assistant',
+#                 'content': 'आज माझे वाढदिवस आहे'
+#             }, {
+#                 'role': 'user',
+#                 'content': f'''Original romanized: {romanized_text}
+#         Rule-based output: {rule_output}'''
+#             }],
+#             options={
+#                 'temperature': 0.05,  # Maximum determinism
+#                 'seed': 42,
+#                 'top_k': 1,
+#                 'num_predict': 150
+#             }
+#         )
+
+#             # Extract corrected text
+#             corrected = response['message']['content'].strip()
+            
+#             # Remove JSON formatting if model still returns it
+#             if corrected.startswith("{"):
+#                 try:
+#                     parsed = json.loads(corrected)
+#                     if isinstance(parsed, dict):
+#                         corrected = list(parsed.values())[0] if parsed else corrected
+#                 except:
+#                     pass
+            
+#             return corrected
+            
+#         except Exception as e:
+#             return rule_output  # Fallback to rule-based
+        
+
 def hybrid_transliterate(romanized_text):
-    """
-    Hybrid: Rule-based baseline → LLM correction
-    Returns a single corrected Devanagari sentence (NOT JSON)
-    """
-    # Step 1: Rule-based transliteration (fast baseline)
     rule_output = rule_based_transliterate(romanized_text)
-    
-    # Step 2: LLM corrects the rule-based output
-    if is_corrupted(rule_output,romanized_text):
-        print(f"  [Routing: Rule-based output corrupted, using pure LLM]")
-        # Fall back to pure LLM when rule-based fails badly
-        return llm_transliterate(romanized_text)
-    else:
-        print("Output not corrupted thus building upon rule based")
-        try:
-            response = ollama.chat(
-            model='llama3.1:8b',
-            messages=[{
-                'role': 'system',
-                'content': '''You are a Marathi text correction specialist. You receive Devanagari text from a rule-based transliteration system that may contain errors.
-
-        Your task: Fix ONLY the following types of errors:
-        1. Spelling mistakes and incorrect vowel marks (matras)
-        2. Missing or wrong anusvaras (ं), visargas (ः)
-        3. Incorrect conjunct consonants
-
-        CRITICAL CONSTRAINTS:
-        - Do NOT change the meaning of the sentence
-        - Do NOT add or remove words
-        - Do NOT change verb tenses or forms
-        - Do NOT rewrite the sentence structure
-        - Keep the same word order
-    
-        Output format: Plain Devanagari text only, no JSON, no explanations.'''
-            }, {
-                'role': 'user',
-                'content': '''Original romanized: saglyanna aaple kam sampavayache aahe
-        Rule-based output: सगल्यन्न आपले कम सम्पवयचे आहे'''
-            }, {
-                'role': 'assistant',
-                'content': 'सगल्यांना आपले काम संपवायचे आहे'
-            }, {
-                'role': 'user',
-                'content': '''Original romanized: tya mulane khup chhan natya kele
-        Rule-based output: त्य मुलने खुप छन नत्य केले'''
-            }, {
-                'role': 'assistant',
-                'content': 'त्या मुलाने खूप छान नाट्य केले'
-            }, {
-                'role': 'user',
-                'content': '''Original romanized: aaj majhe wadiv din aahe
-        Rule-based output: आज मझे वढिव दिन आहे'''
-            }, {
-                'role': 'assistant',
-                'content': 'आज माझे वाढदिवस आहे'
-            }, {
-                'role': 'user',
-                'content': f'''Original romanized: {romanized_text}
-        Rule-based output: {rule_output}'''
-            }],
-            options={
-                'temperature': 0.05,  # Maximum determinism
-                'seed': 42,
-                'top_k': 1,
-                'num_predict': 150
-            }
-        )
-
-            # Extract corrected text
-            corrected = response['message']['content'].strip()
-            
-            # Remove JSON formatting if model still returns it
-            if corrected.startswith("{"):
-                try:
-                    parsed = json.loads(corrected)
-                    if isinstance(parsed, dict):
-                        corrected = list(parsed.values())[0] if parsed else corrected
-                except:
-                    pass
-            
-            return corrected
-            
-        except Exception as e:
-            return rule_output  # Fallback to rule-based
+    llm_output = llm_transliterate(romanized_text)  # pure LLM (romanized → Devanagari)
+    final_output = merge_transliterations_word_level(romanized_text, rule_output, llm_output)
+    return final_output
