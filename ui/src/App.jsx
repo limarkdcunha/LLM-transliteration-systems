@@ -37,7 +37,7 @@ function App() {
   return (
     <div style={styles.page}>
       <div style={styles.card}>
-        <h2>Marathi Transliteration Demo</h2>
+        <h2>Transliteration Demo</h2>
         <p style={{ marginBottom: "1rem" }}>
           Type romanized Marathi; compare Rule-based, Pure LLM, and Hybrid
           outputs.
