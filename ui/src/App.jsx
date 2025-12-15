@@ -71,6 +71,7 @@ function App() {
         {
           word: word.romanized,
           previousContext,
+          sessionId,
         }
       );
 
@@ -118,6 +119,7 @@ function App() {
           word: word.romanized,
           previousContext,
           numAlternatives: 4,
+          sessionId,
         }
       );
 
