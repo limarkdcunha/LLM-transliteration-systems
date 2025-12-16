@@ -265,7 +265,7 @@ function App() {
         >
           Interactive Mode
         </button>
-        <button
+        {/* <button
           onClick={() => setMode("batch")}
           style={{
             padding: "10px 24px",
@@ -278,7 +278,7 @@ function App() {
           }}
         >
           Batch Compare Mode
-        </button>
+        </button> */}
       </div>
 
       {/* Error Display */}
